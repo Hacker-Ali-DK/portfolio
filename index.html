@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Muhammad Ahmed Waseem, a Software Engineering student at the Virtual University of Pakistan. Passionate about building scalable, efficient software solutions.">
+  <title>Muhammad Ahmed Waseem | Software Engineering Student Portfolio</title>
+  
+  <!-- Preconnect and Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#e5e5e5',
+            prussianBlue: '#14213d',
+            orangeAccent: '#fca311',
+            blackText: '#000000',
+            whiteBg: '#ffffff',
+            borderColor: 'rgba(20, 33, 61, 0.08)',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Premium Styles -->
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e5e5e5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #14213d;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #fca311;
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating Animation for Profile Card */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(0.5deg); }
+    }
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    /* Pulse Glow Animation for Online Indicator */
+    @keyframes pulse-glow {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.4); opacity: 0; }
+    }
+    .animate-pulse-glow {
+      animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    /* Premium Glassmorphism */
+    .premium-glass {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .dark-premium-glass {
+      background: rgba(20, 33, 61, 0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .hover-glow:hover {
+      box-shadow: 0 10px 30px -10px rgba(20, 33, 61, 0.12);
+      border-color: rgba(252, 163, 17, 0.3);
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-blackText font-sans overflow-x-hidden selection:bg-orangeAccent/30 selection:text-prussianBlue">
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="sticky top-0 z-40 w-full transition-all duration-300 premium-glass border-b border-black/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#home" class="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-prussianBlue rounded-lg p-1">
+        <span class="font-extrabold text-lg tracking-wider bg-gradient-to-r from-prussianBlue to-orangeAccent bg-clip-text text-transparent group-hover:scale-105 transition-transform duration-200">MAW</span>
+        <span class="hidden sm:inline-block w-[1px] h-4 bg-slate-300"></span>
+        <span class="hidden sm:inline-block font-semibold text-sm text-prussianBlue tracking-wide group-hover:text-blackText transition-colors duration-200">Muhammad Ahmed Waseem</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#home" class="font-semibold text-sm text-prussianBlue/75 hover:text-prussianBlue transition-colors duration-200 py-1 focus:outline-none focus:ring-2 focus:ring-prussianBlue rounded-md px-2">Home</a>
+        <a href="#about" class="font-semibold text-sm text-prussianBlue/75 hover:text-prussianBlue transition-colors duration-200 py-1 focus:outline-none focus:ring-2 focus:ring-prussianBlue rounded-md px-2">About</a>
+        <a href="#projects" class="font-semibold text-sm text-prussianBlue/75 hover:text-prussianBlue transition-colors duration-200 py-1 focus:outline-none focus:ring-2 focus:ring-prussianBlue rounded-md px-2">Projects</a>
+        <a href="#contact" class="font-semibold text-sm text-prussianBlue/75 hover:text-prussianBlue transition-colors duration-200 py-1 focus:outline-none focus:ring-2 focus:ring-prussianBlue rounded-md px-2">Contact</a>
+      </nav>
+
+      <!-- Desktop Call To Action -->
+      <div class="hidden md:block">
+        <a href="mailto:bc240423169maw@vu.edu.pk?subject=CV Request" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-xs font-semibold text-white bg-prussianBlue hover:bg-orangeAccent hover:text-prussianBlue active:scale-95 transition-all duration-200 shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-prussianBlue" aria-label="Download CV via Email request">
+          Download CV
+          <i data-lucide="download" class="w-3.5 h-3.5 ml-2"></i>
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <div class="md:hidden flex items-center">
+        <button id="mobile-menu-btn" class="p-2 rounded-xl hover:bg-black/5 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-prussianBlue" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu-drawer">
+          <i data-lucide="menu" id="menu-icon-hamburger" class="w-6 h-6 text-prussianBlue transition-transform duration-300"></i>
+          <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 text-prussianBlue transition-transform duration-300 hidden"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mobile Menu Drawer -->
+  <div id="mobile-menu-overlay" class="fixed inset-0 z-30 bg-prussianBlue/25 backdrop-blur-sm transition-opacity duration-300 opacity-0 pointer-events-none md:hidden"></div>
+  <div id="mobile-menu-drawer" class="fixed top-0 right-0 z-40 w-[280px] h-full bg-white p-6 shadow-2xl transition-transform duration-300 translate-x-full md:hidden flex flex-col justify-between" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <div class="mt-14">
+      <nav class="flex flex-col gap-5">
+        <a href="#home" class="mobile-nav-link font-bold text-lg text-prussianBlue/80 hover:text-prussianBlue py-2 border-b border-slate-100 transition-colors">Home</a>
+        <a href="#about" class="mobile-nav-link font-bold text-lg text-prussianBlue/80 hover:text-prussianBlue py-2 border-b border-slate-100 transition-colors">About</a>
+        <a href="#projects" class="mobile-nav-link font-bold text-lg text-prussianBlue/80 hover:text-prussianBlue py-2 border-b border-slate-100 transition-colors">Projects</a>
+        <a href="#contact" class="mobile-nav-link font-bold text-lg text-prussianBlue/80 hover:text-prussianBlue py-2 border-b border-slate-100 transition-colors">Contact</a>
+      </nav>
+    </div>
+    
+    <div class="mb-8">
+      <a href="mailto:bc240423169maw@vu.edu.pk?subject=CV Request" class="w-full inline-flex items-center justify-center py-3.5 rounded-2xl text-sm font-semibold text-white bg-prussianBlue hover:bg-orangeAccent hover:text-prussianBlue active:scale-95 transition-all duration-200 shadow-md">
+        Download CV
+        <i data-lucide="download" class="w-4 h-4 ml-2"></i>
+      </a>
+      <p class="text-center text-[10px] text-slate-400 mt-4 tracking-wide font-medium">Muhammad Ahmed Waseem</p>
+    </div>
+  </div>
+
+
+  <!-- ================= HERO SECTION ================= -->
+  <section id="home" class="relative min-h-[calc(100vh-4rem)] flex items-center justify-center py-12 md:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
+    <!-- Ambient light glow effects (Premium Touch) -->
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-orangeAccent/10 rounded-full filter blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-10 -right-20 w-80 h-80 bg-prussianBlue/5 rounded-full filter blur-[100px] pointer-events-none"></div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center w-full relative z-10">
+      
+      <!-- Left Info Side -->
+      <div class="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left space-y-6 md:space-y-8">
+        
+        <!-- Subtitle Badge -->
+        <span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide text-prussianBlue bg-white border border-prussianBlue/10 shadow-sm select-none">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 mr-1.5 text-orangeAccent"></i>
+          Software Engineering Student
+        </span>
+
+        <!-- Main Heading -->
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-blackText tracking-tight leading-[1.1] max-w-xl">
+          Hi, I'm 👋 <br>
+          <span class="block mt-2 text-prussianBlue">Muhammad</span>
+          <span class="text-orangeAccent mt-1 block">Ahmed Waseem</span>
+        </h1>
+
+        <!-- Short Description -->
+        <p class="text-base sm:text-lg md:text-xl text-prussianBlue/70 max-w-xl leading-relaxed">
+          Passionate about building efficient and scalable software solutions and continuously learning modern technologies to solve real-world problems.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+          <a href="#projects" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 bg-prussianBlue hover:bg-orangeAccent hover:text-prussianBlue text-white font-semibold rounded-[18px] shadow-lg shadow-prussianBlue/10 active:scale-98 transition-all duration-200 text-sm">
+            View My Work
+            <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+          </a>
+          <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 bg-white hover:bg-slate-50 text-prussianBlue font-semibold rounded-[18px] border border-prussianBlue/15 active:scale-98 transition-all duration-200 text-sm">
+            Contact Me
+          </a>
+        </div>
+
+        <!-- Social Icons -->
+        <div class="pt-4 flex items-center gap-6">
+          <a href="https://linkedin.com/in/muhammad-waseem" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-white border border-borderColor hover:border-prussianBlue text-prussianBlue hover:scale-110 active:scale-95 transition-all duration-300" aria-label="LinkedIn Profile">
+            <i data-lucide="linkedin" class="w-5 h-5"></i>
+          </a>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-white border border-borderColor hover:border-orangeAccent text-prussianBlue hover:text-orangeAccent hover:scale-110 active:scale-95 transition-all duration-300" aria-label="GitHub Profile">
+            <i data-lucide="github" class="w-5 h-5"></i>
+          </a>
+          <a href="mailto:bc240423169maw@vu.edu.pk" class="p-2.5 rounded-xl bg-white border border-borderColor hover:border-prussianBlue text-prussianBlue hover:scale-110 active:scale-95 transition-all duration-300" aria-label="Email Address">
+            <i data-lucide="mail" class="w-5 h-5"></i>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Right Profile Card Side -->
+      <div class="lg:col-span-5 flex justify-center items-center">
+        
+        <!-- Premium Floating Card -->
+        <div class="relative w-full max-w-[340px] md:max-w-[380px] p-6 rounded-[24px] premium-glass hover-glow border border-white/50 shadow-xl shadow-slate-200/50 animate-float transition-all duration-500">
+          
+          <!-- Image Container -->
+          <div class="relative w-48 h-48 mx-auto rounded-full p-1.5 bg-gradient-to-tr from-prussianBlue to-orangeAccent shadow-inner">
+            <img 
+              src="profile.jpg" 
+              alt="Muhammad Ahmed Waseem" 
+              class="w-full h-full object-cover rounded-full bg-white select-none pointer-events-none border border-slate-200"
+              loading="lazy"
+            >
+            <!-- Online status indicator -->
+            <span class="absolute bottom-3 right-3 flex h-4.5 w-4.5">
+              <span class="animate-pulse-glow absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-4.5 w-4.5 bg-emerald-500 border-2 border-white shadow-sm"></span>
+            </span>
+          </div>
+
+          <!-- Description and Roll No -->
+          <div class="mt-6 text-center space-y-4">
+            <div>
+              <h3 class="font-extrabold text-xl text-prussianBlue leading-none">Muhammad Ahmed Waseem</h3>
+              <p class="text-xs font-semibold text-orangeAccent mt-2">Software Engineering Student</p>
+            </div>
+            
+            <div class="border-t border-slate-100 pt-4 flex flex-col items-center">
+              <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Student ID / Roll No</span>
+              <code class="mt-1 font-mono text-sm px-3.5 py-1.5 bg-slate-50 border border-slate-200/50 rounded-xl text-slate-700 shadow-inner font-semibold">SE/23/BCS/12345</code>
+            </div>
+
+            <!-- Virtual University tag -->
+            <div class="flex items-center justify-center gap-1.5 text-xs text-prussianBlue/60 font-medium">
+              <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-slate-400"></i>
+              Virtual University of Pakistan
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================= EDUCATION SECTION ================= -->
+  <section id="about" class="py-20 md:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-16 reveal">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-xs uppercase font-extrabold tracking-widest text-prussianBlue mb-3">Academic Journey</h2>
+      <p class="text-3xl sm:text-4xl font-bold tracking-tight text-blackText leading-tight">Education Details</p>
+      <div class="w-12 h-1 bg-prussianBlue rounded-full mx-auto mt-4"></div>
+    </div>
+
+    <!-- Education Premium Grid Card -->
+    <div class="bg-white rounded-[24px] border border-borderColor p-6 md:p-8 lg:p-10 shadow-sm hover-glow transition-all duration-300">
+      
+      <div class="flex items-center gap-3.5 mb-8 pb-6 border-b border-slate-100">
+        <div class="p-3.5 bg-prussianBlue/5 text-prussianBlue rounded-2xl shadow-inner border border-prussianBlue/5">
+          <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h3 class="font-extrabold text-xl text-prussianBlue">Software Engineering Degree</h3>
+          <p class="text-sm font-medium text-prussianBlue/60">Current academic program & university credentials</p>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- University -->
+        <div class="bg-slate-50 border border-slate-100 rounded-[20px] p-5 flex items-start gap-4 hover:border-prussianBlue/20 hover:bg-white hover:-translate-y-1 transition-all duration-300">
+          <div class="p-2.5 bg-prussianBlue/5 text-prussianBlue rounded-xl mt-0.5 border border-prussianBlue/5">
+            <i data-lucide="school" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-1">
+            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">University</span>
+            <p class="font-bold text-sm text-blackText leading-snug">Virtual University of Pakistan</p>
+          </div>
+        </div>
+
+        <!-- Program -->
+        <div class="bg-slate-50 border border-slate-100 rounded-[20px] p-5 flex items-start gap-4 hover:border-orangeAccent/30 hover:bg-white hover:-translate-y-1 transition-all duration-300">
+          <div class="p-2.5 bg-orangeAccent/10 text-orangeAccent rounded-xl mt-0.5">
+            <i data-lucide="laptop" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-1">
+            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Program</span>
+            <p class="font-bold text-sm text-blackText leading-snug">Software Engineering</p>
+          </div>
+        </div>
+
+        <!-- Admission Date -->
+        <div class="bg-slate-50 border border-slate-100 rounded-[20px] p-5 flex items-start gap-4 hover:border-prussianBlue/20 hover:bg-white hover:-translate-y-1 transition-all duration-300">
+          <div class="p-2.5 bg-prussianBlue/5 text-prussianBlue rounded-xl mt-0.5 border border-prussianBlue/5">
+            <i data-lucide="calendar" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-1">
+            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Admission Date</span>
+            <p class="font-bold text-sm text-blackText leading-snug">Sep 26, 2024</p>
+          </div>
+        </div>
+
+        <!-- Current Semester -->
+        <div class="bg-slate-50 border border-slate-100 rounded-[20px] p-5 flex items-start gap-4 hover:border-prussianBlue/20 hover:bg-white hover:-translate-y-1 transition-all duration-300">
+          <div class="p-2.5 bg-prussianBlue/5 text-prussianBlue rounded-xl mt-0.5 border border-prussianBlue/5">
+            <i data-lucide="layers" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-1">
+            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Current Semester</span>
+            <p class="font-bold text-sm text-blackText leading-snug">4th Semester</p>
+          </div>
+        </div>
+
+        <!-- CGPA -->
+        <div class="bg-slate-50 border border-slate-100 rounded-[20px] p-5 flex items-start gap-4 hover:border-emerald-500/20 hover:bg-white hover:-translate-y-1 transition-all duration-300">
+          <div class="p-2.5 bg-emerald-500/10 text-emerald-600 rounded-xl mt-0.5">
+            <i data-lucide="trending-up" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-1">
+            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">CGPA</span>
+            <p class="font-bold text-sm text-blackText leading-snug">2.70 / 4.00</p>
+          </div>
+        </div>
+
+        <!-- Virtual Campus Code -->
+        <div class="bg-slate-50 border border-slate-100 rounded-[20px] p-5 flex items-start gap-4 hover:border-amber-500/20 hover:bg-white hover:-translate-y-1 transition-all duration-300">
+          <div class="p-2.5 bg-amber-500/10 text-amber-600 rounded-xl mt-0.5">
+            <i data-lucide="map-pin" class="w-5 h-5"></i>
+          </div>
+          <div class="space-y-1">
+            <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Virtual Campus Code</span>
+            <p class="font-bold text-sm text-blackText leading-snug">PPSR01</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================= SKILLS SECTION ================= -->
+  <section id="skills" class="py-20 md:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-16 reveal">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-xs uppercase font-extrabold tracking-widest text-orangeAccent mb-3">Expertise</h2>
+      <p class="text-3xl sm:text-4xl font-bold tracking-tight text-blackText leading-tight">Technical Skills</p>
+      <div class="w-12 h-1 bg-orangeAccent rounded-full mx-auto mt-4"></div>
+    </div>
+
+    <!-- Skills Responsive Grid -->
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+      
+      <!-- HTML -->
+      <div class="bg-white border border-borderColor rounded-[20px] p-6 hover:-translate-y-1.5 hover:shadow-md hover:shadow-orange-500/10 hover:border-orange-500/30 flex flex-col items-center justify-center text-center gap-3 transition-all duration-300 group">
+        <div class="p-3.5 bg-orange-500/10 text-orange-600 rounded-2xl group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shadow-inner">
+          <i data-lucide="file-code" class="w-6 h-6"></i>
+        </div>
+        <span class="font-bold text-sm text-prussianBlue tracking-wide">HTML</span>
+      </div>
+
+      <!-- CSS -->
+      <div class="bg-white border border-borderColor rounded-[20px] p-6 hover:-translate-y-1.5 hover:shadow-md hover:shadow-blue-500/10 hover:border-blue-500/30 flex flex-col items-center justify-center text-center gap-3 transition-all duration-300 group">
+        <div class="p-3.5 bg-blue-500/10 text-blue-600 rounded-2xl group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shadow-inner">
+          <i data-lucide="palette" class="w-6 h-6"></i>
+        </div>
+        <span class="font-bold text-sm text-prussianBlue tracking-wide">CSS</span>
+      </div>
+
+      <!-- JavaScript -->
+      <div class="bg-white border border-borderColor rounded-[20px] p-6 hover:-translate-y-1.5 hover:shadow-md hover:shadow-yellow-500/10 hover:border-yellow-600/30 flex flex-col items-center justify-center text-center gap-3 transition-all duration-300 group">
+        <div class="p-3.5 bg-yellow-500/10 text-yellow-600 rounded-2xl group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shadow-inner">
+          <i data-lucide="code-2" class="w-6 h-6"></i>
+        </div>
+        <span class="font-bold text-sm text-prussianBlue tracking-wide">JavaScript</span>
+      </div>
+
+      <!-- Python -->
+      <div class="bg-white border border-borderColor rounded-[20px] p-6 hover:-translate-y-1.5 hover:shadow-md hover:shadow-sky-500/10 hover:border-sky-500/30 flex flex-col items-center justify-center text-center gap-3 transition-all duration-300 group">
+        <div class="p-3.5 bg-sky-500/10 text-sky-600 rounded-2xl group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shadow-inner">
+          <i data-lucide="file-json" class="w-6 h-6"></i>
+        </div>
+        <span class="font-bold text-sm text-prussianBlue tracking-wide">Python</span>
+      </div>
+
+      <!-- C++ -->
+      <div class="bg-white border border-borderColor rounded-[20px] p-6 hover:-translate-y-1.5 hover:shadow-md hover:shadow-indigo-500/10 hover:border-indigo-500/30 flex flex-col items-center justify-center text-center gap-3 transition-all duration-300 group">
+        <div class="p-3.5 bg-indigo-500/10 text-indigo-600 rounded-2xl group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shadow-inner">
+          <i data-lucide="terminal" class="w-6 h-6"></i>
+        </div>
+        <span class="font-bold text-sm text-prussianBlue tracking-wide">C++</span>
+      </div>
+
+      <!-- Git & GitHub -->
+      <div class="bg-white border border-borderColor rounded-[20px] p-6 hover:-translate-y-1.5 hover:shadow-md hover:shadow-slate-500/10 hover:border-slate-500/30 flex flex-col items-center justify-center text-center gap-3 transition-all duration-300 group">
+        <div class="p-3.5 bg-slate-500/10 text-slate-600 rounded-2xl group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shadow-inner">
+          <i data-lucide="git-branch" class="w-6 h-6"></i>
+        </div>
+        <span class="font-bold text-sm text-prussianBlue tracking-wide leading-tight">Git & GitHub</span>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================= PROJECTS SECTION ================= -->
+  <section id="projects" class="py-20 md:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-16 reveal">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-xs uppercase font-extrabold tracking-widest text-prussianBlue mb-3">Portfolio</h2>
+      <p class="text-3xl sm:text-4xl font-bold tracking-tight text-blackText leading-tight">Featured Projects</p>
+      <div class="w-12 h-1 bg-prussianBlue rounded-full mx-auto mt-4"></div>
+    </div>
+
+    <!-- Project Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <!-- Project 1 -->
+      <div class="bg-white border border-borderColor rounded-[24px] overflow-hidden hover:-translate-y-2 hover:shadow-xl hover-glow transition-all duration-300 flex flex-col">
+        <!-- Visual header -->
+        <div class="h-44 bg-gradient-to-br from-prussianBlue to-prussianBlue/80 p-6 flex flex-col justify-between relative overflow-hidden group">
+          <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-orangeAccent/20 via-transparent to-transparent"></div>
+          <span class="self-start text-[10px] uppercase font-bold text-orangeAccent bg-orangeAccent/10 border border-orangeAccent/20 px-2.5 py-1 rounded-full tracking-wider">C++ / Distributed Systems</span>
+          <i data-lucide="database" class="w-12 h-12 text-white/5 absolute right-6 bottom-4 group-hover:scale-110 group-hover:rotate-12 transition-transform duration-300"></i>
+          <span class="font-mono text-xs text-slate-400 select-none">// Key-Value consensus engine</span>
+        </div>
+        <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <h3 class="font-extrabold text-lg text-prussianBlue leading-snug">AetherDB</h3>
+            <p class="text-sm text-prussianBlue/70 leading-relaxed">A lightweight, high-performance distributed key-value store database built from scratch using C++ and the Raft consensus algorithm.</p>
+          </div>
+          <div class="flex items-center gap-3 pt-2">
+            <span class="inline-flex px-2.5 py-1 text-[11px] font-semibold bg-slate-100 text-slate-600 rounded-md">C++</span>
+            <span class="inline-flex px-2.5 py-1 text-[11px] font-semibold bg-slate-100 text-slate-600 rounded-md">Raft Protocol</span>
+            <span class="inline-flex px-2.5 py-1 text-[11px] font-semibold bg-slate-100 text-slate-600 rounded-md">gRPC</span>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs font-semibold text-prussianBlue hover:text-orangeAccent transition-colors">
+              <i data-lucide="github" class="w-4 h-4 mr-1.5"></i> Source Code
+            </a>
+            <span class="text-[10px] font-semibold text-slate-400">Completed</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="bg-white border border-borderColor rounded-[24px] overflow-hidden hover:-translate-y-2 hover:shadow-xl hover-glow transition-all duration-300 flex flex-col">
+        <!-- Visual header -->
+        <div class="h-44 bg-gradient-to-br from-prussianBlue to-prussianBlue/80 p-6 flex flex-col justify-between relative overflow-hidden group">
+          <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-orangeAccent/20 via-transparent to-transparent"></div>
+          <span class="self-start text-[10px] uppercase font-bold text-orangeAccent bg-orangeAccent/10 border border-orangeAccent/20 px-2.5 py-1 rounded-full tracking-wider">Frontend Design</span>
+          <i data-lucide="layers" class="w-12 h-12 text-white/5 absolute right-6 bottom-4 group-hover:scale-110 group-hover:rotate-12 transition-transform duration-300"></i>
+          <span class="font-mono text-xs text-slate-400 select-none">// UI Component system</span>
+        </div>
+        <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <h3 class="font-extrabold text-lg text-prussianBlue leading-snug">Nova UI</h3>
+            <p class="text-sm text-prussianBlue/70 leading-relaxed">A highly polished, accessible UI component library built for developer workflow. Fully integrated with Tailwind CSS, JS, and Figma.</p>
+          </div>
+          <div class="flex items-center gap-3 pt-2">
+            <span class="inline-flex px-2.5 py-1 text-[11px] font-semibold bg-slate-100 text-slate-600 rounded-md">HTML5</span>
+            <span class="inline-flex px-2.5 py-1 text-[11px] font-semibold bg-slate-100 text-slate-600 rounded-md">Tailwind CSS</span>
+            <span class="inline-flex px-2.5 py-1 text-[11px] font-semibold bg-slate-100 text-slate-600 rounded-md">JavaScript</span>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs font-semibold text-prussianBlue hover:text-orangeAccent transition-colors">
+              <i data-lucide="github" class="w-4 h-4 mr-1.5"></i> Source Code
+            </a>
+            <span class="text-[10px] font-semibold text-slate-400">Completed</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="bg-white border border-borderColor rounded-[24px] overflow-hidden hover:-translate-y-2 hover:shadow-xl hover-glow transition-all duration-300 flex flex-col">
+        <!-- Visual header -->
+        <div class="h-44 bg-gradient-to-br from-prussianBlue to-prussianBlue/80 p-6 flex flex-col justify-between relative overflow-hidden group">
+          <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-orangeAccent/20 via-transparent to-transparent"></div>
+          <span class="self-start text-[10px] uppercase font-bold text-orangeAccent bg-orangeAccent/10 border border-orangeAccent/20 px-2.5 py-1 rounded-full tracking-wider">Python / DevOps</span>
+          <i data-lucide="terminal" class="w-12 h-12 text-white/5 absolute right-6 bottom-4 group-hover:scale-110 group-hover:rotate-12 transition-transform duration-300"></i>
+          <span class="font-mono text-xs text-slate-400 select-none">// ETL automation dashboard</span>
+        </div>
+        <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <h3 class="font-extrabold text-lg text-prussianBlue leading-snug">PyFlow</h3>
+            <p class="text-sm text-prussianBlue/70 leading-relaxed">An automated data pipeline orchestrator engine written in Python, featuring a real-time drag-and-drop dashboard framework.</p>
+          </div>
+          <div class="flex items-center gap-3 pt-2">
+            <span class="inline-flex px-2.5 py-1 text-[11px] font-semibold bg-slate-100 text-slate-600 rounded-md">Python</span>
+            <span class="inline-flex px-2.5 py-1 text-[11px] font-semibold bg-slate-100 text-slate-600 rounded-md">FastAPI</span>
+            <span class="inline-flex px-2.5 py-1 text-[11px] font-semibold bg-slate-100 text-slate-600 rounded-md">RabbitMQ</span>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-xs font-semibold text-prussianBlue hover:text-orangeAccent transition-colors">
+              <i data-lucide="github" class="w-4 h-4 mr-1.5"></i> Source Code
+            </a>
+            <span class="text-[10px] font-semibold text-slate-400">Completed</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================= HIGHLIGHTS SECTION ================= -->
+  <section class="py-20 md:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-xs uppercase font-extrabold tracking-widest text-prussianBlue mb-3">Key Highlights</h2>
+      <p class="text-3xl sm:text-4xl font-bold tracking-tight text-blackText leading-tight">Achievements & Strengths</p>
+      <div class="w-12 h-1 bg-prussianBlue rounded-full mx-auto mt-4"></div>
+    </div>
+
+    <!-- 4 Premium Statistic Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      
+      <!-- Card 1: Projects -->
+      <div class="bg-white border border-borderColor rounded-[20px] p-6 hover:-translate-y-1.5 hover:shadow-md hover:shadow-prussianBlue/5 hover:border-prussianBlue/20 transition-all duration-300 flex flex-col justify-between h-44 group">
+        <div class="flex items-center justify-between">
+          <div class="p-3 bg-prussianBlue/5 text-prussianBlue rounded-xl shadow-inner group-hover:scale-105 transition-transform duration-300">
+            <i data-lucide="folder-git-2" class="w-5 h-5"></i>
+          </div>
+          <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Growth</span>
+        </div>
+        <div>
+          <span class="block text-3xl font-extrabold text-prussianBlue tracking-tight">10+</span>
+          <span class="text-xs font-semibold text-prussianBlue/60 mt-1 block">Projects Completed</span>
+        </div>
+      </div>
+
+      <!-- Card 2: CGPA -->
+      <div class="bg-white border border-borderColor rounded-[20px] p-6 hover:-translate-y-1.5 hover:shadow-md hover:shadow-prussianBlue/5 hover:border-prussianBlue/20 transition-all duration-300 flex flex-col justify-between h-44 group">
+        <div class="flex items-center justify-between">
+          <div class="p-3 bg-orangeAccent/10 text-orangeAccent rounded-xl shadow-inner group-hover:scale-105 transition-transform duration-300">
+            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+          </div>
+          <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">GPA</span>
+        </div>
+        <div>
+          <span class="block text-3xl font-extrabold text-prussianBlue tracking-tight">2.7</span>
+          <span class="text-xs font-semibold text-prussianBlue/60 mt-1 block">Cumulative CGPA</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Always Learning -->
+      <div class="bg-white border border-borderColor rounded-[20px] p-6 hover:-translate-y-1.5 hover:shadow-md hover:shadow-prussianBlue/5 hover:border-prussianBlue/20 transition-all duration-300 flex flex-col justify-between h-44 group">
+        <div class="flex items-center justify-between">
+          <div class="p-3 bg-prussianBlue/5 text-prussianBlue rounded-xl shadow-inner group-hover:scale-105 transition-transform duration-300">
+            <i data-lucide="book-open" class="w-5 h-5"></i>
+          </div>
+          <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Mindset</span>
+        </div>
+        <div>
+          <span class="block text-xl md:text-2xl font-extrabold text-prussianBlue tracking-tight">Always Learning</span>
+          <span class="text-xs font-semibold text-prussianBlue/60 mt-1 block">Staying updated with tech</span>
+        </div>
+      </div>
+
+      <!-- Card 4: Problem Solver -->
+      <div class="bg-white border border-borderColor rounded-[20px] p-6 hover:-translate-y-1.5 hover:shadow-md hover:shadow-prussianBlue/5 hover:border-prussianBlue/20 transition-all duration-300 flex flex-col justify-between h-44 group">
+        <div class="flex items-center justify-between">
+          <div class="p-3 bg-emerald-50 text-emerald-600 rounded-xl shadow-inner group-hover:scale-105 transition-transform duration-300">
+            <i data-lucide="cpu" class="w-5 h-5"></i>
+          </div>
+          <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Skill</span>
+        </div>
+        <div>
+          <span class="block text-xl md:text-2xl font-extrabold text-prussianBlue tracking-tight">Problem Solver</span>
+          <span class="text-xs font-semibold text-prussianBlue/60 mt-1 block">Building logical architecture</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================= CONTACT SECTION & FOOTER ================= -->
+  <section id="contact" class="bg-prussianBlue text-white rounded-t-[32px] md:rounded-t-[48px] pt-20 pb-10 px-4 sm:px-6 lg:px-8 mt-12 relative overflow-hidden">
+    <!-- Ambient dark highlights -->
+    <div class="absolute top-0 right-0 w-96 h-96 bg-orangeAccent/10 rounded-full filter blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-80 h-80 bg-white/5 rounded-full filter blur-[100px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+      
+      <!-- Top Title -->
+      <div class="text-center mb-16">
+        <h2 class="text-xs uppercase font-extrabold tracking-widest text-orangeAccent mb-3">Get In Touch</h2>
+        <p class="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">Let's Connect</p>
+        <div class="w-12 h-1 bg-orangeAccent rounded-full mx-auto mt-4"></div>
+      </div>
+
+      <!-- 4 Premium Contact Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+        
+        <!-- Email Card -->
+        <a href="mailto:bc240423169maw@vu.edu.pk" class="block bg-black/30 border border-white/5 hover:border-orangeAccent/45 rounded-[20px] p-6 hover:-translate-y-1.5 transition-all duration-300 group">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="p-3 bg-white/5 text-orangeAccent rounded-xl group-hover:scale-105 transition-transform duration-300">
+              <i data-lucide="mail" class="w-5 h-5"></i>
+            </div>
+            <span class="text-xs font-bold text-slate-300 uppercase tracking-wide">Email</span>
+          </div>
+          <p class="text-[13px] font-mono text-slate-200 truncate group-hover:text-orangeAccent transition-colors" title="bc240423169maw@vu.edu.pk">bc240423169maw@vu.edu.pk</p>
+        </a>
+
+        <!-- Phone Card -->
+        <a href="tel:+923001234567" class="block bg-black/30 border border-white/5 hover:border-orangeAccent/45 rounded-[20px] p-6 hover:-translate-y-1.5 transition-all duration-300 group">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="p-3 bg-white/5 text-orangeAccent rounded-xl group-hover:scale-105 transition-transform duration-300">
+              <i data-lucide="phone" class="w-5 h-5"></i>
+            </div>
+            <span class="text-xs font-bold text-slate-300 uppercase tracking-wide">Phone</span>
+          </div>
+          <p class="text-sm font-semibold text-slate-200 group-hover:text-orangeAccent transition-colors">+92 300 1234567</p>
+        </a>
+
+        <!-- Location Card -->
+        <div class="bg-black/30 border border-white/5 hover:border-orangeAccent/45 rounded-[20px] p-6 hover:-translate-y-1.5 transition-all duration-300 group">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="p-3 bg-white/5 text-orangeAccent rounded-xl group-hover:scale-105 transition-transform duration-300">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+            <span class="text-xs font-bold text-slate-300 uppercase tracking-wide">Location</span>
+          </div>
+          <p class="text-sm font-semibold text-slate-200 group-hover:text-orangeAccent transition-colors">Pakistan</p>
+        </div>
+
+        <!-- LinkedIn Card -->
+        <a href="https://linkedin.com/in/muhammad-waseem" target="_blank" rel="noopener noreferrer" class="block bg-black/30 border border-white/5 hover:border-orangeAccent/45 rounded-[20px] p-6 hover:-translate-y-1.5 transition-all duration-300 group">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="p-3 bg-white/5 text-orangeAccent rounded-xl group-hover:scale-105 transition-transform duration-300">
+              <i data-lucide="linkedin" class="w-5 h-5"></i>
+            </div>
+            <span class="text-xs font-bold text-slate-300 uppercase tracking-wide">LinkedIn</span>
+          </div>
+          <p class="text-sm font-semibold text-slate-200 group-hover:text-orangeAccent transition-colors truncate">linkedin.com/in/muhammad-waseem</p>
+        </a>
+
+      </div>
+
+      <!-- Copyright Block -->
+      <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-slate-400 font-medium text-center md:text-left">
+          &copy; 2024 Muhammad Ahmed Waseem. All rights reserved.
+        </p>
+        
+        <!-- Social footer icons -->
+        <div class="flex items-center gap-4">
+          <a href="https://linkedin.com/in/muhammad-waseem" target="_blank" rel="noopener noreferrer" class="p-2 text-slate-400 hover:text-white transition-colors" aria-label="LinkedIn Profile">
+            <i data-lucide="linkedin" class="w-4 h-4"></i>
+          </a>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="p-2 text-slate-400 hover:text-white transition-colors" aria-label="GitHub Profile">
+            <i data-lucide="github" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= FLOATING BACK TO TOP BUTTON ================= -->
+  <button 
+    id="back-to-top-btn" 
+    class="fixed bottom-6 right-6 z-50 p-3.5 bg-white border border-slate-200 shadow-xl rounded-full text-prussianBlue hover:bg-orangeAccent hover:text-prussianBlue hover:-translate-y-1 active:scale-95 transition-all duration-300 opacity-0 pointer-events-none focus:outline-none focus:ring-2 focus:ring-prussianBlue"
+    aria-label="Back to top"
+  >
+    <i data-lucide="chevron-up" class="w-5 h-5"></i>
+  </button>
+
+
+  <!-- ================= SCRIPTS ================= -->
+  <!-- Lucide Icons (Specific Version containing brand icons) -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.300.0/dist/umd/lucide.min.js"></script>
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Mobile Hamburger Slide Drawer Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenuDrawer = document.getElementById('mobile-menu-drawer');
+    const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+    const hamburgerIcon = document.getElementById('menu-icon-hamburger');
+    const closeIcon = document.getElementById('menu-icon-close');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function toggleMobileMenu() {
+      const isOpen = mobileMenuDrawer.classList.contains('translate-x-0');
+      
+      if (isOpen) {
+        // Close menu
+        mobileMenuDrawer.classList.add('translate-x-full');
+        mobileMenuDrawer.classList.remove('translate-x-0');
+        mobileMenuOverlay.classList.add('opacity-0', 'pointer-events-none');
+        mobileMenuOverlay.classList.remove('opacity-100', 'pointer-events-auto');
+        
+        // Icon states
+        hamburgerIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      } else {
+        // Open menu
+        mobileMenuDrawer.classList.remove('translate-x-full');
+        mobileMenuDrawer.classList.add('translate-x-0');
+        mobileMenuOverlay.classList.remove('opacity-0', 'pointer-events-none');
+        mobileMenuOverlay.classList.add('opacity-100', 'pointer-events-auto');
+        
+        // Icon states
+        hamburgerIcon.classList.add('hidden');
+        closeIcon.classList.remove('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    mobileMenuOverlay.addEventListener('click', toggleMobileMenu);
+    
+    // Close mobile drawer when link is clicked
+    mobileNavLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (mobileMenuDrawer.classList.contains('translate-x-0')) {
+          toggleMobileMenu();
+        }
+      });
+    });
+
+    // Sticky Header Scroll Effect (Optimized)
+    const header = document.querySelector('header');
+    let isHeaderScrolled = false;
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 10) {
+        if (!isHeaderScrolled) {
+          header.classList.add('shadow-md', 'bg-white/95');
+          header.classList.remove('bg-white/85');
+          isHeaderScrolled = true;
+        }
+      } else {
+        if (isHeaderScrolled) {
+          header.classList.remove('shadow-md', 'bg-white/95');
+          header.classList.add('bg-white/85');
+          isHeaderScrolled = false;
+        }
+      }
+    });
+
+    // Reveal Elements on Scroll (Intersection Observer)
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          revealObserver.unobserve(entry.target); // Reveal once
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: "0px 0px -50px 0px"
+    });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Floating Back To Top Button logic (Optimized)
+    const backToTopBtn = document.getElementById('back-to-top-btn');
+    let isBackToTopVisible = false;
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        if (!isBackToTopVisible) {
+          backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+          backToTopBtn.classList.add('opacity-100', 'pointer-events-auto');
+          isBackToTopVisible = true;
+        }
+      } else {
+        if (isBackToTopVisible) {
+          backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+          backToTopBtn.classList.remove('opacity-100', 'pointer-events-auto');
+          isBackToTopVisible = false;
+        }
+      }
+    });
+
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+  </script>
+</body>
+</html>
